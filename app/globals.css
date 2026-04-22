@@ -1,0 +1,84 @@
+@import './sketchy.css';
+@import './v1-swipe.css';
+@import './v2-split.css';
+@import './v3-table.css';
+@import './v4-kanban.css';
+
+*, *::before, *::after { box-sizing: border-box; padding: 0; margin: 0; }
+
+html, body { height: 100%; }
+body { overflow: hidden; background: var(--paper); font-family: var(--hand); }
+
+/* App shell */
+.app-shell { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.app-header {
+  padding: 8px 20px;
+  border-bottom: 1.5px solid var(--line);
+  background: var(--paper-2);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.app-title {
+  font-family: var(--hand-title);
+  font-weight: 700;
+  font-size: 22px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.app-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.app-stage { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+
+/* Nav tabs */
+.app-nav { display: flex; gap: 0; margin-left: auto; }
+.app-nav a {
+  font-family: var(--hand);
+  font-size: 14px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--line);
+  border-right-width: 0;
+  background: var(--paper);
+  cursor: pointer;
+  color: var(--ink-soft);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.app-nav a:first-child { border-radius: 6px 0 0 6px; }
+.app-nav a:last-child  { border-radius: 0 6px 6px 0; border-right-width: 1.5px; }
+.app-nav a:hover { background: var(--paper-2); }
+.app-nav a.active {
+  background: var(--ink) !important;
+  color: white !important;
+  font-weight: 700;
+}
+.tab-num { font-family: var(--mono); font-size: 10px; opacity: 0.6; margin-right: 5px; }
+
+/* Chip active */
+.sk-chip-active {
+  background: var(--accent) !important;
+  color: white !important;
+  border-color: var(--accent) !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { overflow: auto; }
+  .app-shell { height: auto; min-height: 100vh; }
+  .app-header { padding: 8px 12px; gap: 10px; }
+  .app-title { font-size: 17px; }
+  .app-nav { margin-left: 0; width: 100%; }
+  .app-nav a { flex: 1; justify-content: center; padding: 7px 6px; font-size: 12px; }
+}

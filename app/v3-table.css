@@ -1,0 +1,188 @@
+/* V3 styles */
+.v3-root {
+  height: 100%;
+  padding: 20px 28px;
+  overflow-y: auto;
+}
+.v3-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.v3-stats { display: flex; gap: 12px; }
+.v3-stat {
+  padding: 10px 18px;
+  min-width: 100px;
+  text-align: center;
+}
+.v3-stat-accent { background: var(--accent-soft); }
+
+.v3-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.v3-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--hand);
+  cursor: pointer;
+}
+
+.v3-table-wrap { overflow: auto; }
+.v3-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--hand);
+  font-size: 14px;
+}
+.v3-table th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1.5px solid var(--line);
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: lowercase;
+  background: var(--paper-2);
+  position: sticky;
+  top: 0;
+}
+.v3-table td {
+  padding: 10px 12px;
+  border-bottom: 1px dashed var(--ink-faded);
+  vertical-align: middle;
+}
+.v3-row { cursor: pointer; transition: background 0.1s; }
+.v3-row:hover { background: var(--accent-soft); }
+
+.v3-pqn-col { min-width: 260px; }
+.v3-pqn-filled { color: var(--ink); }
+.v3-pqn-empty { color: var(--accent); font-style: italic; }
+
+.v3-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.v3-modal {
+  width: min(1000px, 95vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  overflow: hidden;
+  animation: popIn 0.18s ease-out;
+}
+@keyframes popIn { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.v3-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--ink-faded);
+}
+.v3-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  overflow-y: auto;
+}
+.v3-modal-left, .v3-modal-right { padding: 4px; }
+.v3-modal-right { padding: 16px; }
+
+.v3-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.v3-stack { display: flex; gap: 6px; flex-wrap: wrap; }
+.v3-desc { padding: 10px 12px; margin-top: 4px; font-size: 14px; }
+
+.v3-estado-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.v3-estado-btn { cursor: pointer; background: transparent; }
+.v3-estado-btn:hover { background: var(--paper-2); }
+.v3-estado-active { background: var(--accent) !important; color: white !important; border-color: var(--line); }
+
+.v3-pqn-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.v3-suggestions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.v3-chip-btn { cursor: pointer; background: transparent; font-size: 12px; }
+.v3-chip-btn:hover { background: var(--accent-soft); border-style: solid; color: var(--ink); }
+
+.v3-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ink-faded);
+}
+
+/* aliases for TablaClient class names */
+.v3-row-descartada { opacity: 0.55; }
+.v3-row-descartada td { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.v3-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.4);
+  z-index: 100;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.v3-modal-header, .v3-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--ink-faded);
+}
+
+.v3-modal-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+
+.v3-modal-col, .v3-modal-left {
+  display: flex;
+  flex-direction: column;
+}
+.v3-modal-text { font-size: 14px; line-height: 1.55; overflow-y: auto; }
+
+.v3-pqn {
+  padding: 12px 16px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v3-modal-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ink-faded);
+}

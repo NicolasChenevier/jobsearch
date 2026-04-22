@@ -1,0 +1,193 @@
+/* V4 styles */
+.v4-root {
+  height: 100%;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.v4-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.v4-board {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(180px, 1fr));
+  gap: 12px;
+  overflow: auto;
+  min-height: 0;
+}
+.v4-col {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  overflow: hidden;
+}
+.v4-col-head {
+  padding: 10px 12px;
+  border-bottom: 1.5px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: lowercase;
+}
+.v4-col-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+.v4-empty {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 12px;
+}
+
+.v4-card {
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.v4-card:hover {
+  transform: rotate(-0.5deg) translate(-1px, -1px);
+  box-shadow: 3px 4px 0 -1px rgba(0,0,0,0.15);
+}
+.v4-card-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.v4-card-title {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.v4-card-meta { font-size: 11px; margin-top: 6px; }
+.v4-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--ink-faded);
+}
+
+.v4-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,26,26,0.2);
+  z-index: 5;
+}
+.v4-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(480px, 95vw);
+  background: var(--paper);
+  border-left: 2px solid var(--line);
+  transform: translateX(100%);
+  transition: transform 0.22s ease-out;
+  overflow-y: auto;
+  z-index: 10;
+  box-shadow: -4px 0 0 -2px rgba(0,0,0,0.1);
+}
+.v4-drawer-open { transform: translateX(0); }
+.v4-drawer-inner { padding: 20px 22px; }
+
+.v4-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.v4-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.v4-stack { display: flex; gap: 6px; flex-wrap: wrap; }
+.v4-desc { padding: 10px 12px; margin-top: 4px; font-size: 14px; }
+
+.v4-pqn-head { margin-bottom: 6px; }
+.v4-suggestions {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;
+}
+.v4-chip-btn { cursor: pointer; background: transparent; font-size: 11px; }
+.v4-chip-btn:hover { background: var(--accent-soft); border-style: solid; color: var(--ink); }
+
+.v4-move-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.v4-move-btn { cursor: pointer; background: transparent; }
+.v4-move-active { background: var(--accent) !important; color: white !important; }
+
+/* aliases for KanbanClient class names */
+.v4-col-header, .v4-col-head {
+  padding: 10px 12px;
+  border-bottom: 1.5px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: lowercase;
+  flex-shrink: 0;
+}
+
+.v4-cards, .v4-col-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.v4-card-role, .v4-card-title {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.v4-card-company { font-size: 11px; }
+
+.v4-drawer-header, .v4-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--ink-faded);
+}
+
+.v4-drawer-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 8px 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.v4-drawer-pqn { padding: 10px 12px; margin-top: 8px; }
+
+.v4-missing { margin-top: 4px; }
+
+/* drawer is always visible when present (no slide animation needed with conditional render) */
+.v4-drawer {
+  padding: 20px 22px;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .v4-board {
+    grid-template-columns: repeat(6, 85vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .v4-col { scroll-snap-align: start; }
+}
